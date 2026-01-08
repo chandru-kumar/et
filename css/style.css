@@ -1,0 +1,36 @@
+/* 
+  Custom Styles 
+  Most styling is handled by Tailwind CSS in index.html.
+  Use this file for complex animations or overrides that are too messy for utility classes.
+*/
+
+/* Smooth scroll behavior is already added via 'scroll-smooth' class on html */
+
+/* Optional: Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0B0F19;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1f2937;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #374151;
+}
+
+/* Add any specific global overrides here */
+
+/* Animation Delays */
+.animation-delay-2000 {
+    animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+    animation-delay: 4s;
+}

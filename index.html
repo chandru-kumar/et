@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecomillionaire Trend</title>
+    <meta name="description" content="One indicator for all markets. Crypto, Stocks, Future, Commodities.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        // Custom colors if needed, but we mostly use dark: modifiers now
+                        darkBg: '#0B0F19',
+                        brandPrimary: '#3B82F6',
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                        'border-flow': 'borderFlow 3s ease infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        borderFlow: {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Theme Logic -->
+    <script>
+        // Check local storage or system preference
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        }
+    </script>
+
+    <!-- Custom Styles (for things Tailwind is annoying with) -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body
+    class="bg-white dark:bg-[#0B0F19] text-gray-900 dark:text-white antialiased overflow-x-hidden overflow-y-auto transition-colors duration-300 selection:bg-blue-500 selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="absolute w-full z-50 top-0 transition-all duration-300" id="navbar">
+        <div class="absolute inset-0 bg-transparent transition-colors duration-300">
+        </div>
+        <div class="max-w-7xl mx-auto px-4 relative">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="text-2xl font-bold tracking-tighter flex items-center gap-2 group">
+                    <div
+                        class="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-500 to-purple-600 flex items-center justify-center text-white shadow-lg group-hover:shadow-blue-500/50 transition-all">
+                        et
+                    </div>
+                    <span
+                        class="bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-400"></span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8"><a href="#how-it-works"
+                        class="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors">How
+                        It Works</a>
+                    <a href="#pricing"
+                        class="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors">Pricing</a>
+
+                    <!-- Theme Toggle -->
+                    <button onclick="toggleTheme()"
+                        class="p-2 rounded-full text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-white/10 transition-colors"
+                        aria-label="Toggle Theme">
+                        <!-- Sun Icon (Hidden in Dark) -->
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="w-5 h-5 block dark:hidden">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                        </svg>
+                        <!-- Moon Icon (Hidden in Light) -->
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="w-5 h-5 hidden dark:block">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                        </svg>
+                    </button>
+
+                    <a href="#contact"
+                        class="group relative px-6 py-2.5 rounded-full bg-gray-900 dark:bg-white text-white dark:text-black font-semibold text-sm transition-all hover:shadow-[0_0_20px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:scale-105 active:scale-95">
+                        <span class="relative z-10">Get Access</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button (Hamburger) -->
+                <div class="md:hidden flex items-center gap-4">
+                    <!-- Mobile Theme Toggle -->
+                    <button onclick="toggleTheme()" class="p-2 text-gray-500 dark:text-gray-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="w-6 h-6 block dark:hidden">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                        </svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="w-6 h-6 hidden dark:block">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                        </svg>
+                    </button>
+
+                    <button id="mobile-menu-btn"
+                        class="text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white p-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu"
+            class="hidden md:hidden absolute top-20 left-0 w-full bg-white dark:bg-[#0B0F19] border-b border-gray-100 dark:border-white/5 shadow-xl transition-all duration-300">
+            <div class="px-6 py-4 space-y-4">
+                <a href="#features"
+                    class="block text-base font-medium text-gray-600 dark:text-gray-400 hover:text-blue-500 dark:hover:text-blue-400">Features</a>
+                <a href="#how-it-works"
+                    class="block text-base font-medium text-gray-600 dark:text-gray-400 hover:text-blue-500 dark:hover:text-blue-400">How
+                    It Works</a>
+                <a href="#pricing"
+                    class="block text-base font-medium text-gray-600 dark:text-gray-400 hover:text-blue-500 dark:hover:text-blue-400">Pricing</a>
+                <a href="#contact" class="block px-6 py-3 rounded-xl bg-blue-600 text-white text-center font-bold">Get
+                    Access</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex items-center justify-center pt-32 pb-20 md:pt-20 overflow-hidden">
+
+        <!-- Background Effects -->
+        <div class="absolute inset-0 z-0">
+            <!-- Animated Blobs -->
+            <div
+                class="absolute top-0 -left-4 w-64 h-64 md:w-96 md:h-96 bg-purple-300 dark:bg-purple-500 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl opacity-30 dark:opacity-20 animate-blob transition-colors duration-500">
+            </div>
+            <div
+                class="absolute top-0 -right-4 w-64 h-64 md:w-96 md:h-96 bg-blue-300 dark:bg-blue-500 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl opacity-30 dark:opacity-20 animate-blob animation-delay-2000 transition-colors duration-500">
+            </div>
+            <div
+                class="absolute -bottom-32 left-20 w-64 h-64 md:w-96 md:h-96 bg-pink-300 dark:bg-pink-500 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl opacity-30 dark:opacity-20 animate-blob animation-delay-4000 transition-colors duration-500">
+            </div>
+
+            <!-- Grid Pattern -->
+            <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
+            <div
+                class="absolute inset-0 bg-gradient-to-b from-transparent via-white/80 dark:via-[#0B0F19]/80 to-white dark:to-[#0B0F19] transition-colors duration-500">
+            </div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-6 text-center">
+
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10 backdrop-blur-sm mb-6 md:mb-8 animate-fade-in-up transition-colors duration-300"
+                style="animation-delay: 0.1s;">
+                <span class="relative flex h-2 w-2">
+                    <span
+                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 dark:bg-green-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-green-600 dark:bg-green-500"></span>
+                </span>
+                <span class="text-xs font-medium text-gray-600 dark:text-gray-300 tracking-wide uppercase">New Version
+                    2.0 Live</span>
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="text-3xl sm:text-5xl md:text-7xl font-bold tracking-tight mb-6 md:mb-8 animate-fade-in-up"
+                style="animation-delay: 0.2s;">
+                <span class="block text-gray-900 dark:text-white mb-2 transition-colors duration-300">Master the
+                    Markets</span>
+                <span
+                    class="bg-clip-text text-transparent bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 dark:from-blue-400 dark:via-purple-400 dark:to-pink-400">
+                    With Absolute Precision.
+                </span>
+            </h1>
+
+            <!-- Subheading -->
+            <p class="text-base md:text-xl text-gray-600 dark:text-gray-400 max-w-2xl w-full px-6 mx-auto mb-8 md:mb-10 sm:text-sm leading-relaxed animate-fade-in-up transition-colors duration-300"
+                style="animation-delay: 0.3s;">
+                One indicator for all markets - Crypto, Stocks or Commodities.
+            </p>
+
+            <!-- Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up w-full max-w-sm sm:max-w-none mx-auto px-6 sm:px-0"
+                style="animation-delay: 0.4s;">
+                <a href="#pricing"
+                    class="w-full sm:w-auto group relative inline-flex h-12 items-center justify-center overflow-hidden rounded-md bg-blue-600 dark:bg-blue-500 px-6 sm:px-8 font-medium text-white transition-all duration-300 hover:bg-blue-700 dark:hover:bg-blue-400 hover:scale-105 hover:shadow-[0_0_40px_-10px_rgba(59,130,246,0.5)] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-gray-900">
+                    <span class="mr-2">Get Access</span>
+                    <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                </a>
+                <a href="#how-it-works"
+                    class="w-full sm:w-auto inline-flex h-12 items-center justify-center rounded-md border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 px-6 sm:px-8 font-medium text-gray-900 dark:text-white transition-colors hover:bg-gray-50 dark:hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-gray-900">
+                    See How It Works
+                </a>
+            </div>
+
+            <!-- 3D Dashboard Visualization -->
+            <div class="hidden md:block relative mt-20 mx-auto max-w-5xl px-0 perspective-1000">
+
+                <!-- Main Dashboard Card -->
+                <div
+                    class="relative z-10 bg-white/40 dark:bg-gray-900/40 backdrop-blur-xl border border-white/20 dark:border-white/10 rounded-2xl shadow-2xl overflow-hidden transform transition-transform duration-700 hover:scale-[1.01] md:hover:scale-[1.02] md:rotate-x-12 group">
+
+                    <!-- Dashboard Header -->
+                    <div
+                        class="flex items-center justify-between px-6 py-4 border-b border-white/10 dark:border-white/5 bg-white/50 dark:bg-black/20">
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        </div>
+                        <div class="h-2 w-32 bg-gray-300 dark:bg-gray-700 rounded-full"></div>
+                    </div>
+
+                    <!-- Dashboard Content (Mock Chart) -->
+                    <div class="p-6 relative">
+                        <!-- Grid Lines -->
+                        <div class="absolute inset-0 z-0 opacity-10 dark:opacity-20"
+                            style="background-image: linear-gradient(#6366f1 1px, transparent 1px), linear-gradient(90deg, #6366f1 1px, transparent 1px); background-size: 40px 40px;">
+                        </div>
+
+                        <div class="flex items-start justify-between mb-8 relative z-10 gap-4 pt-2">
+                            <div class="text-left">
+                                <div class="text-sm text-gray-500 dark:text-gray-400 mb-1">BTC/USD</div>
+                                <div id="btc-price" class="text-3xl font-bold text-gray-900 dark:text-white">$100,000.00
+                                </div>
+                                <div id="btc-change" class="text-green-500 text-sm font-medium">+5.4%</div>
+                            </div>
+                            <div class="flex gap-2">
+                                <div
+                                    class="px-3 py-1 rounded bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 text-xs font-semibold">
+                                    1H</div>
+                                <div
+                                    class="px-3 py-1 rounded bg-transparent text-gray-500 dark:text-gray-400 text-xs hover:bg-gray-100 dark:hover:bg-white/5">
+                                    4H</div>
+                                <div
+                                    class="px-3 py-1 rounded bg-transparent text-gray-500 dark:text-gray-400 text-xs hover:bg-gray-100 dark:hover:bg-white/5">
+                                    1D</div>
+                            </div>
+                        </div>
+
+                        <!-- Mock Chart Line -->
+                        <div class="h-64 md:h-80 w-full relative">
+                            <svg class="w-full h-full" preserveAspectRatio="none" viewBox="-20 -20 1040 440">
+                                <defs>
+                                    <linearGradient id="heroChartGradient" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.3"></stop>
+                                        <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"></stop>
+                                    </linearGradient>
+                                </defs>
+                                <path
+                                    d="M0,320 C100,300 200,340 300,240 C400,160 500,220 600,180 C700,140 800,160 900,80 L1000,60 L1000,400 L0,400 Z"
+                                    fill="url(#heroChartGradient)"></path>
+                                <path
+                                    d="M0,320 C100,300 200,340 300,240 C400,160 500,220 600,180 C700,140 800,160 900,80 L1000,60"
+                                    fill="none" stroke="#3B82F6" stroke-width="4" stroke-linecap="round"
+                                    stroke-linejoin="round"></path>
+
+                                <!-- Tooltip Point -->
+                                <circle cx="600" cy="180" r="16" class="fill-blue-500 animate-ping"></circle>
+                                <circle cx="600" cy="180" r="8" class="fill-white stroke-4 stroke-blue-500"></circle>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Cards -->
+                <!-- Buy Signal (Moved to Bottom Left) - Hidden on ultra-small screens, positioned better on mobile -->
+                <div class="hidden sm:block absolute -left-8 bottom-4 z-20 p-4 bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-xl shadow-lg border border-green-500/30 animate-float"
+                    style="animation-delay: 1s;">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 rounded-lg bg-green-500/20 text-green-600 dark:text-green-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                stroke="currentColor" class="w-6 h-6">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold text-gray-500 dark:text-gray-400">Alert
+                            </div>
+                            <div class="text-sm font-bold text-gray-900 dark:text-white">BUY</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sell Signal (Moved to Top Right) - Hidden on ultra-small screens -->
+                <div class="hidden sm:block absolute -right-8 top-32 z-30 p-3 bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-lg shadow-lg border border-red-500/20 animate-float"
+                    style="animation-delay: 2.5s;">
+                    <div class="flex items-center gap-2">
+                        <div class="p-1.5 rounded bg-red-500/10 text-red-600 dark:text-red-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                stroke="currentColor" class="w-4 h-4">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M2.25 6L9 12.75l4.286-4.286a11.948 11.948 0 0111.818 10.184m-3.352 2.459l-6.16 1.876m6.16-1.876l-2.91-5.69" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase">Alert
+                            </div>
+                            <div class="text-xs font-bold text-gray-900 dark:text-white">SELL</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Decorative Glows -->
+                <div
+                    class="absolute -inset-4 bg-gradient-to-r from-blue-500 to-purple-500 opacity-20 blur-2xl rounded-[3rem] -z-10">
+                </div>
+
+            </div>
+
+            <!-- Social Proof / Trust (Moved Down) -->
+            <div class="mt-12 md:mt-24 pt-8 animate-fade-in-up transition-colors duration-300"
+                style="animation-delay: 0.5s;">
+                <p class="text-sm text-gray-500 mb-4">Trusted by 1,000+ Pro Traders</p>
+                <div
+                    class="flex items-center justify-center gap-8 opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
+                    <!-- Placeholder Logos -->
+                    <div class="h-8 w-24 bg-gray-200 dark:bg-white/20 rounded transition-colors duration-300"></div>
+                    <div class="h-8 w-24 bg-gray-200 dark:bg-white/20 rounded transition-colors duration-300"></div>
+                    <div class="h-8 w-24 bg-gray-200 dark:bg-white/20 rounded transition-colors duration-300"></div>
+                    <div class="h-8 w-24 bg-gray-200 dark:bg-white/20 rounded transition-colors duration-300"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Fade -->
+        <div
+            class="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-white dark:from-[#0B0F19] to-transparent z-10 transition-colors duration-500">
+        </div>
+    </header>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="relative py-24 bg-white dark:bg-[#0B0F19] overflow-hidden">
+        <!-- Background Decor -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+            <div class="absolute -top-[20%] -right-[10%] w-[50%] h-[50%] bg-purple-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute top-[20%] -left-[10%] w-[50%] h-[50%] bg-blue-500/10 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-20">
+                <h2 class="text-3xl md:text-5xl font-bold mb-6 text-gray-900 dark:text-white">
+                    Precision in <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-500">Every
+                        Candle</span>
+                </h2>
+                <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                    Stop guessing. Indicator analyzes price action in real-time to give you clear,
+                    actionable signals/trends.
+                </p>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+                <!-- Steps List -->
+                <div class="space-y-8">
+                    <!-- Step 1 (Blue) -->
+                    <div
+                        class="group relative rounded-2xl bg-gray-50 dark:bg-white/5 transition-all hover:scale-[1.02] duration-300">
+                        <!-- Animated Border Glow -->
+                        <div
+                            class="absolute -inset-[1px] rounded-2xl bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-500 opacity-0 group-hover:opacity-100 blur-sm transition-opacity duration-500 animate-border-flow">
+                        </div>
+                        <div
+                            class="absolute -inset-[1px] rounded-2xl bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-500 opacity-0 group-hover:opacity-75 transition-opacity duration-500 animate-border-flow">
+                        </div>
+
+                        <!-- Card Content -->
+                        <div
+                            class="relative p-6 rounded-2xl bg-white dark:bg-[#0f1423] border border-gray-100 dark:border-white/10 h-full z-10">
+                            <div
+                                class="absolute -left-3 top-6 w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white text-sm font-bold ring-4 ring-white dark:ring-[#0B0F19] shadow-lg shadow-blue-500/30 z-20">
+                                1</div>
+
+                            <h3
+                                class="text-xl font-bold mb-2 text-gray-900 dark:text-white flex items-center gap-3 pl-4">
+                                <span class="p-1.5 rounded-lg bg-blue-500/10 text-blue-500">
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                                    </svg>
+                                </span>
+                                Add to Chart
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-400 pl-4 text-sm leading-relaxed">
+                                Instantly add the invite-only indicator to any TradingView chart. Works seamlessly on
+                                all
+                                timeframes from 1m to 1M.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 (Purple) -->
+                    <div
+                        class="group relative rounded-2xl bg-gray-50 dark:bg-white/5 transition-all hover:scale-[1.02] duration-300">
+                        <!-- Animated Border Glow -->
+                        <div
+                            class="absolute -inset-[1px] rounded-2xl bg-gradient-to-r from-purple-500 via-pink-500 to-purple-500 opacity-0 group-hover:opacity-100 blur-sm transition-opacity duration-500 animate-border-flow">
+                        </div>
+                        <div
+                            class="absolute -inset-[1px] rounded-2xl bg-gradient-to-r from-purple-500 via-pink-500 to-purple-500 opacity-0 group-hover:opacity-75 transition-opacity duration-500 animate-border-flow">
+                        </div>
+
+                        <!-- Content -->
+                        <div
+                            class="relative p-6 rounded-2xl bg-white dark:bg-[#0f1423] border border-gray-100 dark:border-white/10 h-full z-10">
+                            <div
+                                class="absolute -left-3 top-6 w-8 h-8 rounded-full bg-purple-500 flex items-center justify-center text-white text-sm font-bold ring-4 ring-white dark:ring-[#0B0F19] shadow-lg shadow-purple-500/30 z-20">
+                                2</div>
+
+                            <h3
+                                class="text-xl font-bold mb-2 text-gray-900 dark:text-white flex items-center gap-3 pl-4">
+                                <span class="p-1.5 rounded-lg bg-purple-500/10 text-purple-500">
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                    </svg>
+                                </span>
+                                Get Signals
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-400 pl-4 text-sm leading-relaxed">
+                                Receive clear <span class="text-orange-500 font-medium">BUY</span> and <span
+                                    class="text-purple-500 font-medium">SELL</span> trends directly on your candles. No
+                                repaint, no lag.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 (Green) -->
+                    <div
+                        class="group relative rounded-2xl bg-gray-50 dark:bg-white/5 transition-all hover:scale-[1.02] duration-300">
+                        <!-- Animated Border Glow -->
+                        <div
+                            class="absolute -inset-[1px] rounded-2xl bg-gradient-to-r from-green-500 via-emerald-500 to-green-500 opacity-0 group-hover:opacity-100 blur-sm transition-opacity duration-500 animate-border-flow">
+                        </div>
+                        <div
+                            class="absolute -inset-[1px] rounded-2xl bg-gradient-to-r from-green-500 via-emerald-500 to-green-500 opacity-0 group-hover:opacity-75 transition-opacity duration-500 animate-border-flow">
+                        </div>
+
+                        <!-- Content -->
+                        <div
+                            class="relative p-6 rounded-2xl bg-white dark:bg-[#0f1423] border border-gray-100 dark:border-white/10 h-full z-10">
+                            <div
+                                class="absolute -left-3 top-6 w-8 h-8 rounded-full bg-green-500 flex items-center justify-center text-white text-sm font-bold ring-4 ring-white dark:ring-[#0B0F19] shadow-lg shadow-green-500/30 z-20">
+                                3</div>
+
+                            <h3
+                                class="text-xl font-bold mb-2 text-gray-900 dark:text-white flex items-center gap-3 pl-4">
+                                <span class="p-1.5 rounded-lg bg-green-500/10 text-green-500">
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </span>
+                                Profit Taking
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-400 pl-4 text-sm leading-relaxed">
+                                Set your Take Profit and Stop Loss levels based on support/resistance zones or trend
+                                change.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart Visual -->
+                <div class="relative group">
+                    <div
+                        class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200">
+                    </div>
+                    <div
+                        class="relative rounded-2xl overflow-hidden shadow-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-gray-900">
+                        <!-- Browser Toolbar Mock -->
+                        <div
+                            class="h-8 bg-gray-100 dark:bg-gray-800 border-b border-gray-200 dark:border-white/5 flex items-center px-4 gap-2">
+                            <div class="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+                        </div>
+                        <!-- Custom SVG Chart -->
+                        <div
+                            class="relative w-full aspect-[16/9] bg-white dark:bg-[#0B0F19] overflow-hidden group-hover:scale-105 transition-transform duration-700">
+                            <!-- SVG Container -->
+                            <svg class="w-full h-full" viewBox="0 0 800 450" preserveAspectRatio="none">
+                                <defs>
+                                    <!-- Orange Gradient (Bullish) -->
+                                    <linearGradient id="bullGradient" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#F97316" stop-opacity="0.4"></stop>
+                                        <stop offset="100%" stop-color="#F97316" stop-opacity="0"></stop>
+                                    </linearGradient>
+                                    <!-- Purple Gradient (Bearish) -->
+                                    <linearGradient id="bearGradient" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.4"></stop>
+                                        <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"></stop>
+                                    </linearGradient>
+                                    <!-- Line Gradient -->
+                                    <linearGradient id="lineColor" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#F97316"></stop>
+                                        <stop offset="50%" stop-color="#8B5CF6"></stop>
+                                        <stop offset="100%" stop-color="#F97316"></stop>
+                                    </linearGradient>
+                                    <!-- Glow Filter -->
+                                    <filter id="glow">
+                                        <feGaussianBlur stdDeviation="2.5" result="coloredBlur" />
+                                        <feMerge>
+                                            <feMergeNode in="coloredBlur" />
+                                            <feMergeNode in="SourceGraphic" />
+                                        </feMerge>
+                                    </filter>
+                                </defs>
+
+                                <!-- Grid Lines -->
+                                <g stroke="currentColor" stroke-opacity="0.05" class="text-gray-900 dark:text-gray-100">
+                                    <line x1="0" y1="112" x2="800" y2="112" />
+                                    <line x1="0" y1="225" x2="800" y2="225" />
+                                    <line x1="0" y1="337" x2="800" y2="337" />
+                                    <line x1="200" y1="0" x2="200" y2="450" />
+                                    <line x1="400" y1="0" x2="400" y2="450" />
+                                    <line x1="600" y1="0" x2="600" y2="450" />
+                                </g>
+
+                                <!-- Trend Ribbons (Filled Areas) -->
+                                <!-- Bullish Zone 1 (Orange) - Extended to meet Purple -->
+                                <path d="M0,350 C50,340 150,260 250,150 L250,120 C150,200 50,360 0,380 Z"
+                                    fill="url(#bullGradient)" />
+
+                                <!-- Bearish Zone (Purple) -->
+                                <path
+                                    d="M250,150 C300,160 350,220 400,280 C450,320 500,280 550,250 L550,220 C500,240 450,280 400,240 C350,190 300,140 250,120 Z"
+                                    fill="url(#bearGradient)" />
+
+                                <!-- Bullish Zone 2 (Orange) -->
+                                <path d="M600,200 C650,150 700,100 750,50 L750,80 C700,120 650,180 600,230 Z"
+                                    fill="url(#bullGradient)" />
+
+                                <!-- Main Price Line -->
+                                <path d="M0,365 C50,350 100,290 150,260 
+                                         C200,230 220,150 250,135
+                                         C300,120 350,200 400,260 
+                                         C450,310 500,260 550,235
+                                         C600,210 650,100 800,40" fill="none" stroke="url(#lineColor)" stroke-width="3"
+                                    stroke-linecap="round" filter="url(#glow)" />
+
+                                <!-- Buy/Sell Markers -->
+                                <!-- Buy 1 (Orange) -->
+                                <g transform="translate(60, 330)">
+                                    <circle r="12" fill="#F97316" fill-opacity="0.2" class="animate-ping"
+                                        style="animation-duration: 2s;"></circle>
+                                    <circle r="6" fill="#F97316"></circle>
+                                    <text x="0" y="25" text-anchor="middle" font-family="sans-serif" font-size="10"
+                                        font-weight="bold" fill="#F97316">BUY</text>
+                                </g>
+
+                                <!-- Sell 1 (Purple) -->
+                                <g transform="translate(250, 100)">
+                                    <circle r="12" fill="#8B5CF6" fill-opacity="0.2" class="animate-ping"
+                                        style="animation-duration: 2s; animation-delay: 1s;"></circle>
+                                    <circle r="6" fill="#8B5CF6"></circle>
+                                    <text x="0" y="-15" text-anchor="middle" font-family="sans-serif" font-size="10"
+                                        font-weight="bold" fill="#8B5CF6">SELL</text>
+                                </g>
+
+                                <!-- Buy 2 (Orange) -->
+                                <g transform="translate(580, 240)">
+                                    <circle r="12" fill="#F97316" fill-opacity="0.2" class="animate-ping"
+                                        style="animation-duration: 2s; animation-delay: 0.5s;"></circle>
+                                    <circle r="6" fill="#F97316"></circle>
+                                    <text x="0" y="25" text-anchor="middle" font-family="sans-serif" font-size="10"
+                                        font-weight="bold" fill="#F97316">BUY</text>
+                                </g>
+                            </svg>
+
+                            <!-- Static Legend Overlay -->
+                            <div
+                                class="absolute top-4 left-4 flex gap-4 bg-white/50 dark:bg-black/50 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-gray-200 dark:border-white/10">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-2 h-2 rounded-full bg-orange-500"></div>
+                                    <span
+                                        class="text-[10px] font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider">Bullish
+                                        Trend</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <div class="w-2 h-2 rounded-full bg-purple-500"></div>
+                                    <span
+                                        class="text-[10px] font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider">Bearish
+                                        Trend</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Overlay Details (Scanning Effect) -->
+                        <div
+                            class="absolute inset-0 bg-gradient-to-b from-transparent via-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="relative py-24 bg-gray-50 dark:bg-black overflow-hidden">
+        <!-- Background Effects -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-[20%] right-[10%] w-[30%] h-[30%] bg-purple-500/20 rounded-full blur-[100px]">
+            </div>
+            <div class="absolute bottom-[10%] left-[10%] w-[30%] h-[30%] bg-blue-500/20 rounded-full blur-[100px]">
+            </div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-6">
+            <!-- Header -->
+            <div class="text-center mb-20">
+                <h2 class="text-3xl md:text-5xl font-bold mb-6 text-gray-900 dark:text-white">
+                    Unlock <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-500">Premium
+                        Alpha</span>
+                </h2>
+                <p class="text-lg text-gray-600 dark:text-gray-400 max-w-xl mx-auto">
+                    Start trading with professional-grade tools today. Choose the plan that suits your style.
+                </p>
+            </div>
+
+            <!-- Pricing Grid -->
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+
+                <!-- Monthly Plan -->
+                <div
+                    class="relative p-8 rounded-3xl bg-white dark:bg-[#0f1423] border border-gray-200 dark:border-white/5 shadow-xl overflow-hidden group hover:border-blue-500/30 transition-all duration-300">
+                    <!-- Top Glow -->
+                    <div
+                        class="absolute -top-10 -left-10 w-32 h-32 bg-blue-500/20 rounded-full blur-2xl group-hover:bg-blue-500/30 transition-colors">
+                    </div>
+
+                    <!-- Icon -->
+                    <div
+                        class="relative w-12 h-12 mb-6 rounded-2xl bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Monthly</h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm mb-6">Perfect for testing the waters.</p>
+
+                    <div class="flex items-baseline mb-8">
+                        <span class="text-4xl font-bold text-gray-900 dark:text-white">$29</span>
+                        <span class="text-gray-500 dark:text-gray-400 ml-2"> ETH / month</span>
+                    </div>
+
+                    <a href="#"
+                        class="block w-full py-4 rounded-xl bg-gray-100 dark:bg-white/5 text-gray-900 dark:text-white font-bold text-center border border-gray-200 dark:border-white/5 hover:bg-gray-200 dark:hover:bg-white/10 transition-colors">
+                        Choose Monthly
+                    </a>
+
+                    <!-- Features -->
+                    <ul class="mt-8 space-y-4">
+                        <li class="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-400">
+                            <svg class="w-5 h-5 text-blue-500 flex-shrink-0" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7" />
+                            </svg>
+                            Access to Indicator
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-400">
+                            <svg class="w-5 h-5 text-blue-500 flex-shrink-0" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7" />
+                            </svg>
+                            Real-time trend change
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-400">
+                            <svg class="w-5 h-5 text-blue-500 flex-shrink-0" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7" />
+                            </svg>
+                            Works on all timeframes
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Yearly Plan (Most Popular) -->
+                <div
+                    class="relative p-8 rounded-3xl bg-gray-900 dark:bg-[#131725] border border-blue-500/30 shadow-2xl overflow-hidden transform md:-translate-y-4 hover:scale-[1.02] transition-transform duration-300 ring-4 ring-blue-500/10">
+                    <!-- Glow Effects -->
+                    <div class="absolute -top-20 -right-20 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl"></div>
+                    <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-purple-500/20 rounded-full blur-3xl"></div>
+
+                    <!-- Badge -->
+                    <div
+                        class="absolute top-6 right-6 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-500/30 backdrop-blur-sm">
+                        <span class="text-xs font-bold text-blue-400 uppercase tracking-wide">Most Popular</span>
+                    </div>
+
+                    <!-- Icon -->
+                    <div
+                        class="relative w-12 h-12 mb-6 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-lg">
+                        <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                        </svg>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-white mb-2">Yearly Pro</h3>
+                    <p class="text-gray-400 text-sm mb-6">Commit to mastery & save.</p>
+
+                    <div class="flex items-baseline mb-2">
+                        <span class="text-5xl font-bold text-white">$299</span>
+                        <span class="text-gray-400 ml-2"> ETH / year</span>
+                    </div>
+                    <div class="text-sm font-medium text-green-400 mb-8 bg-green-400/10 inline-block px-2 py-1 rounded">
+                        2 Months Free</div>
+
+                    <a href="#"
+                        class="block w-full py-4 rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 text-white font-bold text-center shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 hover:scale-[1.02] transition-all">
+                        Get Yearly Access
+                    </a>
+
+                    <!-- Features -->
+                    <ul class="mt-8 space-y-4">
+                        <li class="flex items-center gap-3 text-sm text-gray-300">
+                            <div
+                                class="flex-shrink-0 w-5 h-5 rounded-full bg-blue-500/20 flex items-center justify-center">
+                                <svg class="w-3 h-3 text-blue-400" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            <span class="font-medium text-white">Everything in Monthly</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300">
+                            <div
+                                class="flex-shrink-0 w-5 h-5 rounded-full bg-blue-500/20 flex items-center justify-center">
+                                <svg class="w-3 h-3 text-blue-400" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            Save two months fees
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300">
+                            <div
+                                class="flex-shrink-0 w-5 h-5 rounded-full bg-blue-500/20 flex items-center justify-center">
+                                <svg class="w-3 h-3 text-blue-400" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            Early access to updates
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Lifetime Plan -->
+                <div
+                    class="relative p-8 rounded-3xl bg-white dark:bg-[#0f1423] border border-gray-200 dark:border-white/5 shadow-xl overflow-hidden group hover:border-purple-500/30 transition-all duration-300">
+                    <!-- Top Glow -->
+                    <div
+                        class="absolute -top-10 -left-10 w-32 h-32 bg-purple-500/20 rounded-full blur-2xl group-hover:bg-purple-500/30 transition-colors">
+                    </div>
+
+                    <!-- Icon -->
+                    <div
+                        class="relative w-12 h-12 mb-6 rounded-2xl bg-purple-50 dark:bg-purple-900/20 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Lifetime</h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm mb-6">One payment. Forever access.</p>
+
+                    <div class="flex items-baseline mb-8">
+                        <span class="text-4xl font-bold text-gray-900 dark:text-white">$2,000</span>
+                        <span class="text-gray-500 dark:text-gray-400 ml-2"> ETH / once</span>
+                    </div>
+
+                    <a href="#"
+                        class="block w-full py-4 rounded-xl bg-gray-100 dark:bg-white/5 text-gray-900 dark:text-white font-bold text-center border border-gray-200 dark:border-white/5 hover:bg-gray-200 dark:hover:bg-white/10 transition-colors">
+                        Get Lifetime Access
+                    </a>
+
+                    <!-- Features -->
+                    <ul class="mt-8 space-y-4">
+                        <li class="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-400">
+                            <svg class="w-5 h-5 text-purple-500 flex-shrink-0" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7" />
+                            </svg>
+                            Lifetime Indicator Access
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-400">
+                            <svg class="w-5 h-5 text-purple-500 flex-shrink-0" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7" />
+                            </svg>
+                            1-1 Session access
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-400">
+                            <svg class="w-5 h-5 text-purple-500 flex-shrink-0" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7" />
+                            </svg>
+                            Market updates
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Crypto Payment Section -->
+    <section id="crypto-payment"
+        class="relative py-24 bg-white dark:bg-[#0B0F19] overflow-hidden border-t border-gray-100 dark:border-white/5">
+        <!-- Background/Decor -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <!-- Base Blue Glow -->
+            <div
+                class="absolute top-[30%] left-[50%] -translate-x-1/2 w-[40%] h-[40%] bg-blue-500/10 rounded-full blur-[120px]">
+            </div>
+        </div>
+
+        <div class="relative max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span
+                    class="inline-block py-1 px-3 rounded-full bg-blue-500/10 text-blue-500 font-bold text-xs tracking-wider uppercase mb-4 border border-blue-500/20">
+                    Preferred Method
+                </span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-900 dark:text-white">
+                    Pay via <span class="text-blue-500">Base Network</span>
+                </h2>
+                <p class="text-gray-600 dark:text-gray-400">
+                    Enjoy instant activation and zero fees when paying with ETH on Base.
+                </p>
+            </div>
+
+            <!-- Payment Widget / Card -->
+            <div
+                class="relative bg-white/50 dark:bg-gray-900/50 backdrop-blur-xl border border-gray-200 dark:border-white/10 rounded-3xl p-6 md:p-12 shadow-2xl shadow-blue-500/20 dark:shadow-blue-600/20 hover:shadow-blue-500/40 dark:hover:shadow-blue-500/40 transition-all duration-500 overflow-hidden">
+                <!-- Decorative Grid -->
+                <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20">
+                </div>
+
+                <div class="relative z-10 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+
+                    <!-- Left: QR & Amount -->
+                    <div class="flex flex-col items-center w-full">
+                        <div class="relative group">
+                            <div
+                                class="absolute -inset-1 bg-gradient-to-tr from-blue-500 to-cyan-400 rounded-2xl blur opacity-40 group-hover:opacity-60 transition duration-500">
+                            </div>
+                            <div
+                                class="relative w-48 h-48 bg-white dark:bg-gray-800 rounded-xl flex items-center justify-center border border-gray-100 dark:border-white/10 shadow-inner overflow-hidden">
+                                <!-- Actual QR Code -->
+                                <img src="assets/images/eth-base-qr.jpg" alt="ETH Base Payment QR Code"
+                                    class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <p class="mt-6 text-sm font-medium text-gray-500 dark:text-gray-400 text-center">Scan to pay
+                            with any wallet
+                        </p>
+                    </div>
+
+                    <!-- Right: Address & Instructions -->
+                    <div class="space-y-6 w-full text-left">
+                        <!-- Network Box -->
+                        <div class="flex items-center gap-3 p-3 rounded-lg bg-blue-500/5 border border-blue-500/20">
+                            <div
+                                class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold text-xs ring-2 ring-blue-500/30 flex-shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-[10px] uppercase font-bold text-blue-500 tracking-wider">Network</div>
+                                <div class="text-sm font-bold text-gray-900 dark:text-white">Base Chain (L2)</div>
+                            </div>
+                        </div>
+
+                        <!-- Address Box -->
+                        <div>
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="p-1 rounded bg-gray-100 dark:bg-white/10">
+                                    <!-- ETH SVG Symbol -->
+                                    <svg class="w-4 h-4 text-gray-700 dark:text-gray-300" viewBox="0 0 32 32"
+                                        fill="currentColor">
+                                        <g fill-rule="evenodd" clip-rule="evenodd">
+                                            <path
+                                                d="M16 32C7.163 32 0 24.837 0 16S7.163 0 16 0s16 7.163 16 16-7.163 16-16 16zm7.994-15.781L16.498 4 9 16.22l7.498 4.353 7.496-4.354zM24 17.616l-7.502 4.351L9 17.617l7.498 10.378 7.502-10.379z"
+                                                fill="" opacity="1"></path>
+                                        </g>
+                                    </svg>
+                                </span>
+                                <label
+                                    class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Deposit
+                                    Address (ETH)</label>
+                            </div>
+
+                            <div id="copy-address-btn" data-address="0xEA45E4729ba557Bc35429fe992c7D53C21a7772E"
+                                class="group relative flex items-start p-3 md:p-4 rounded-xl bg-gray-50 dark:bg-black/40 border border-gray-200 dark:border-white/10 hover:border-blue-500/40 transition-colors cursor-pointer active:scale-[0.99] min-h-[60px]"
+                                title="Click to copy">
+                                <code
+                                    class="text-xs md:text-sm text-gray-800 dark:text-gray-200 font-mono break-all pr-12 w-full leading-relaxed">0xEA45E4729ba557Bc35429fe992c7D53C21a7772E</code>
+                                <div
+                                    class="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-lg bg-white dark:bg-white/10 group-hover:bg-gray-100 dark:group-hover:bg-white/20 text-gray-500 dark:text-white transition-colors">
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="mt-2 text-xs text-blue-500 flex items-center gap-1 font-medium">
+                                <svg class="w-3 h-3 flex-shrink-0" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                </svg>
+                                Only send ETH on Base network
+                            </p>
+                        </div>
+
+                        <!-- Action Button -->
+                        <button
+                            class="w-full py-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg shadow-blue-500/20 transition-all">
+                            I Sent the Payment
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 bg-gray-50 dark:bg-[#0B0F19] relative overflow-hidden">
+        <div class="max-w-3xl mx-auto px-6 relative z-10">
+            <!-- Header -->
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-6 text-gray-900 dark:text-white">
+                    Frequently Asked <span class="text-blue-500">Questions</span>
+                </h2>
+                <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                    Everything you need to know about the product and billing.
+                </p>
+            </div>
+
+            <!-- Accordion -->
+            <div class="space-y-4">
+
+                <!-- Item 1 -->
+                <div
+                    class="group border border-gray-200 dark:border-white/10 rounded-2xl bg-white dark:bg-white/5 overflow-hidden transition-all duration-300 hover:border-blue-500/30">
+                    <button
+                        class="faq-toggle w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                        <span class="text-lg font-semibold text-gray-900 dark:text-white">Can I win every trade using
+                            this?</span>
+                        <svg class="w-5 h-5 text-gray-500 transform transition-transform duration-300 group-hover:text-blue-500"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="faq-content h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <div class="p-6 pt-0 text-gray-600 dark:text-gray-400 leading-relaxed">
+                            <p class="mb-2"><span class="font-bold text-gray-900 dark:text-white">Absolutely not.</span>
+                                There is no indicator, algorithm, system, or strategy to give you the power to predict
+                                markets with a guaranteed % accuracy.</p>
+                            <p class="mb-2">We are provider of indicators. however, our tools cannot guarantee you make
+                                profits by just following them blindly.</p>
+                            <p>We do not recommend blindly following any tool. Trading itself is risky and past
+                                performance does not guarantee future results.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div
+                    class="group border border-gray-200 dark:border-white/10 rounded-2xl bg-white dark:bg-white/5 overflow-hidden transition-all duration-300 hover:border-blue-500/30">
+                    <button
+                        class="faq-toggle w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                        <span class="text-lg font-semibold text-gray-900 dark:text-white">Is this friendly for
+                            beginners?</span>
+                        <svg class="w-5 h-5 text-gray-500 transform transition-transform duration-300 group-hover:text-blue-500"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="faq-content h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <div class="p-6 pt-0 text-gray-600 dark:text-gray-400 leading-relaxed">
+                            Yes, all of our plans are great for beginners.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div
+                    class="group border border-gray-200 dark:border-white/10 rounded-2xl bg-white dark:bg-white/5 overflow-hidden transition-all duration-300 hover:border-blue-500/30">
+                    <button
+                        class="faq-toggle w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                        <span class="text-lg font-semibold text-gray-900 dark:text-white">Accepted Payment?</span>
+                        <svg class="w-5 h-5 text-gray-500 transform transition-transform duration-300 group-hover:text-blue-500"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="faq-content h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <div class="p-6 pt-0 text-gray-600 dark:text-gray-400 leading-relaxed">
+                            Only crypto payment is accepted.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-[#0B0F19] border-t border-gray-200 dark:border-white/5 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <div
+                            class="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 to-purple-600 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-blue-500/20">
+                            S
+                        </div>
+                        <span class="text-xl font-bold text-gray-900 dark:text-white tracking-tight">Signals 2.0</span>
+                    </div>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-6">
+                        Advanced algorithmic trading indicators for professionals. Master the markets with precision and
+                        confidence.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-gray-50 dark:bg-white/5 flex items-center justify-center text-gray-500 hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-500/20 dark:hover:text-blue-400 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-gray-50 dark:bg-white/5 flex items-center justify-center text-gray-500 hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-500/20 dark:hover:text-blue-400 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-gray-50 dark:bg-white/5 flex items-center justify-center text-gray-500 hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-500/20 dark:hover:text-blue-400 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product -->
+                <div>
+                    <h4 class="font-bold text-gray-900 dark:text-white mb-6">Product</h4>
+                    <ul class="space-y-4 text-sm text-gray-500 dark:text-gray-400">
+                        <li><a href="#features" class="hover:text-blue-500 transition-colors">Features</a></li>
+                        <li><a href="#how-it-works" class="hover:text-blue-500 transition-colors">How it works</a></li>
+                        <li><a href="#pricing" class="hover:text-blue-500 transition-colors">Pricing</a></li>
+                        <li><a href="#testimonials" class="hover:text-blue-500 transition-colors">Testimonials</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h4 class="font-bold text-gray-900 dark:text-white mb-6">Resources</h4>
+                    <ul class="space-y-4 text-sm text-gray-500 dark:text-gray-400">
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">Trading Guides</a></li>
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">API Docs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div>
+                    <h4 class="font-bold text-gray-900 dark:text-white mb-6">Legal</h4>
+                    <ul class="space-y-4 text-sm text-gray-500 dark:text-gray-400">
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">Risk Disclaimer</a></li>
+                        <li><a href="#" class="hover:text-blue-500 transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div
+                class="pt-8 border-t border-gray-200 dark:border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-gray-400 dark:text-gray-500">
+                    © 2024 Signals 2.0. All rights reserved. Not financial advice.
+                </p>
+                <div class="flex items-center gap-6">
+                    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+                        class="flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-blue-500 transition-colors">
+                        Back to Top
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
